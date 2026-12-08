@@ -51,19 +51,60 @@
           <h1 class="mt12 fs-52-84 lh-095 ls-n4">Écris-nous.</h1>
           <p class="txt mt20 fs-20">Une idée, un projet, une envie d'aider ? On répond.</p>
           <div class="mt32 flex col gap-16">
-            <a class="info" data-copy="06 61 77 29 00" href="#"
-              ><img alt="" class="lic" height="24" src="assets/icons/telephone.svg" width="24" />06 61 77 29
-              00</a
-            >
-            <a class="info" data-copy="contact@citoyensdelaterre.org" href="#"
-              ><img
-                alt=""
-                class="lic"
-                height="24"
-                src="assets/icons/mail.svg"
-                width="24"
-              />contact@citoyensdelaterre.org</a
-            >
+            <div class="info">
+              <img alt="" class="lic" height="24" src="assets/icons/telephone.svg" width="24" /><a
+                class="info-link"
+                href="tel:+33661772900"
+                >06 61 77 29 00</a
+              ><button
+                class="copy"
+                data-copy="06 61 77 29 00"
+                type="button"
+                aria-label="Copier 06 61 77 29 00"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+              </button>
+            </div>
+            <div class="info">
+              <img alt="" class="lic" height="24" src="assets/icons/mail.svg" width="24" /><a
+                class="info-link"
+                href="mailto:contact@citoyensdelaterre.org"
+                >contact@citoyensdelaterre.org</a
+              ><button
+                class="copy"
+                data-copy="contact@citoyensdelaterre.org"
+                type="button"
+                aria-label="Copier contact@citoyensdelaterre.org"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+              </button>
+            </div>
             <div class="info py-16 px-20 fs-18">
               <img alt="" class="lic" height="24" src="assets/icons/pin.svg" width="24" />
               <div>Siège social<br /><span class="fw-400">36 traverse des Fabres, 13011 Marseille</span></div>
@@ -79,25 +120,36 @@
         <form
           class="form c-soft"
           data-form=""
+          data-endpoint=""
           data-ok="Message envoyé"
-          data-ok-text="Merci ! L'équipe te répond au plus vite (démo : rien n'est réellement envoyé)."
+          data-ok-text="Merci ! L'équipe te répond au plus vite."
           novalidate=""
         >
           <div class="fgrid">
             <div class="field">
-              <label>Nom *</label><input required="" /><span class="err">Champ obligatoire</span>
+              <label for="c-nom">Nom *</label><input id="c-nom" name="nom" required="" /><span class="err"
+                >Champ obligatoire</span
+              >
             </div>
             <div class="field">
-              <label>Prénom *</label><input required="" /><span class="err">Champ obligatoire</span>
+              <label for="c-prenom">Prénom *</label><input id="c-prenom" name="prenom" required="" /><span
+                class="err"
+                >Champ obligatoire</span
+              >
             </div>
-            <div class="field full"><label>Organisation</label><input /></div>
             <div class="field full">
-              <label>E-mail *</label><input required="" type="email" /><span class="err"
+              <label for="c-organisation">Organisation</label
+              ><input id="c-organisation" name="organisation" />
+            </div>
+            <div class="field full">
+              <label for="c-email">E-mail *</label
+              ><input id="c-email" name="email" required="" type="email" /><span class="err"
                 >E-mail valide obligatoire</span
               >
             </div>
             <div class="field full">
-              <label>Message *</label><textarea class="mh-176" required=""></textarea
+              <label for="c-message">Message *</label
+              ><textarea id="c-message" name="message" class="mh-176" required=""></textarea
               ><span class="err">Champ obligatoire</span>
             </div>
           </div>

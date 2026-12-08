@@ -38,10 +38,10 @@
       return;
     }
 
-    // Téléphone / e-mail : copie dans le presse-papiers
-    var copy = e.target.closest("[data-copy]");
+    // Téléphone / e-mail : bouton « Copier » séparé du lien tel:/mailto:
+    // (le lien garde son comportement normal : appeler ou écrire)
+    var copy = e.target.closest("button[data-copy]");
     if (copy) {
-      e.preventDefault();
       var value = copy.getAttribute("data-copy");
       if (navigator.clipboard) {
         navigator.clipboard.writeText(value).then(
@@ -81,27 +81,41 @@
     });
   }
 
-  /* ---------- Carte : chargée seulement au clic (éco-conception) ---------- */
-  var mapbox = document.getElementById("mapbox");
-  if (mapbox) {
-    mapbox.addEventListener(
-      "click",
-      function () {
-        // TODO : remplacer par l'iframe uMap / OpenStreetMap de Symbiose Vallée
-        mapbox.innerHTML =
-          '<p class="t">La carte uMap s\'affichera ici.</p>' +
-          '<p class="txt">Il suffira de coller le code d\'intégration uMap dans assets/js/main.js.</p>';
-      },
-      { once: true }
-    );
+  /* ---------- Formulaires ---------- */
+  // Chaque formulaire envoie ses données à l'adresse indiquée dans son
+  // attribut data-endpoint (par exemple une adresse Formspree :
+  // https://formspree.io/f/xxxxxxx). Le message de confirmation ne
+  // s'affiche que si le serveur répond que l'envoi a réussi.
+  // Tant que data-endpoint est vide, le formulaire annonce qu'il n'est
+  // pas encore actif et n'affiche jamais de faux succès.
+  var CONTACT = "contact@citoyensdelaterre.org ou au 06 61 77 29 00";
+
+  function statut(form, texte, type) {
+    var el = form.querySelector(".form-status");
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "form-status";
+      el.setAttribute("role", "status");
+      form.insertBefore(el, form.firstChild);
+    }
+    el.className = "form-status " + (type || "info");
+    el.textContent = texte;
+    return el;
   }
 
-  /* ---------- Formulaires ---------- */
-  // Pas de serveur pour l'instant : on vérifie les champs puis on affiche
-  // un message de confirmation. À brancher sur un service d'envoi plus tard
-  // (Formspree, HelloAsso, back-office de l'asso…).
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     form.setAttribute("novalidate", "");
+    var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+    var bouton = form.querySelector('button[type="submit"]');
+
+    if (!endpoint) {
+      statut(
+        form,
+        "Ce formulaire n'est pas encore actif : rien ne sera envoyé. Pour nous joindre, écris-nous à " +
+          CONTACT + ".",
+        "info"
+      );
+    }
 
     form.addEventListener("input", function (e) {
       var field = e.target.closest(".field");
@@ -122,13 +136,50 @@
         toast("Merci de compléter les champs obligatoires");
         return;
       }
-      var height = Math.min(form.offsetHeight, 420);
-      form.innerHTML =
-        '<div class="success" style="min-height:' + height + 'px;justify-content:center">' +
-        '<div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
-        "<h3>" + form.getAttribute("data-ok") + "</h3>" +
-        '<p class="note" style="font-size:16px">' + form.getAttribute("data-ok-text") + "</p>" +
-        "</div>";
+
+      // Pas encore branché : on le dit clairement et on garde la saisie.
+      if (!endpoint) {
+        statut(
+          form,
+          "Envoi impossible : ce formulaire n'est pas encore actif, ta demande n'a pas été envoyée. " +
+            "Écris-nous à " + CONTACT + ".",
+          "error"
+        ).scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      var libelle = bouton ? bouton.textContent : "";
+      if (bouton) {
+        bouton.disabled = true;
+        bouton.textContent = "Envoi en cours…";
+      }
+      fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          var height = Math.min(form.offsetHeight, 420);
+          form.innerHTML =
+            '<div class="success" style="min-height:' + height + 'px;justify-content:center">' +
+            '<div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+            "<h3></h3><p class=\"note\" style=\"font-size:16px\"></p></div>";
+          form.querySelector("h3").textContent = form.getAttribute("data-ok");
+          form.querySelector(".success p").textContent = form.getAttribute("data-ok-text");
+        })
+        .catch(function () {
+          if (bouton) {
+            bouton.disabled = false;
+            bouton.textContent = libelle;
+          }
+          statut(
+            form,
+            "L'envoi a échoué, ta demande n'a pas été transmise. Réessaie dans un instant ou écris-nous à " +
+              CONTACT + ".",
+            "error"
+          ).scrollIntoView({ behavior: "smooth", block: "center" });
+        });
     });
   });
 })();

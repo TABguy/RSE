@@ -1490,3 +1490,46 @@ main {
 .wrap-items {
   flex-wrap: wrap !important;
 }
+
+/* ---------- Formulaires : message d'état (inactif, erreur) ---------- */
+.form-status {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.form-status.info {
+  background: var(--glacier);
+  color: var(--text);
+}
+.form-status.error {
+  background: #fbe4e2;
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ---------- Contact : lien natif + bouton « Copier » ---------- */
+.info-link {
+  flex: 1;
+  min-width: 0;
+}
+.info-link:hover {
+  color: var(--accent-strong);
+}
+.copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-soft);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.copy:hover {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}

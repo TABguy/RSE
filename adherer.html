@@ -105,41 +105,62 @@
           <form
             class="form c-white"
             data-form=""
+            data-endpoint=""
             data-ok="Demande envoyée"
-            data-ok-text="Bienvenue parmi les citoyen·nes de la Terre ! On te recontacte vite pour valider ton adhésion (démo : rien n'est réellement envoyé)."
+            data-ok-text="Bienvenue parmi les citoyen·nes de la Terre ! On te recontacte vite pour valider ton adhésion."
             id="adhForm"
             novalidate=""
           >
             <div class="fgrid">
               <div class="field">
-                <label>Nom *</label><input required="" /><span class="err">Champ obligatoire</span>
+                <label for="a-nom">Nom *</label><input id="a-nom" name="nom" required="" /><span class="err"
+                  >Champ obligatoire</span
+                >
               </div>
               <div class="field">
-                <label>Prénom *</label><input required="" /><span class="err">Champ obligatoire</span>
+                <label for="a-prenom">Prénom *</label><input id="a-prenom" name="prenom" required="" /><span
+                  class="err"
+                  >Champ obligatoire</span
+                >
               </div>
-              <div class="field full"><label>Raison sociale (personne morale)</label><input /></div>
+              <div class="field full">
+                <label for="a-raison_sociale">Raison sociale (personne morale)</label
+                ><input id="a-raison_sociale" name="raison_sociale" />
+              </div>
               <div class="field">
-                <label>E-mail *</label><input required="" type="email" /><span class="err"
+                <label for="a-email">E-mail *</label
+                ><input id="a-email" name="email" required="" type="email" /><span class="err"
                   >E-mail valide obligatoire</span
                 >
               </div>
-              <div class="field"><label>Téléphone</label><input type="tel" /></div>
-              <div class="field full"><label>Adresse postale</label><input /></div>
-              <div class="field"><label>Pays</label><input value="France" /></div>
-              <div class="field"><label>Profession</label><input /></div>
+              <div class="field">
+                <label for="a-telephone">Téléphone</label
+                ><input id="a-telephone" name="telephone" type="tel" />
+              </div>
               <div class="field full">
-                <label>Qualité de membre</label
-                ><select id="qualite">
+                <label for="a-adresse">Adresse postale</label><input id="a-adresse" name="adresse" />
+              </div>
+              <div class="field">
+                <label for="a-pays">Pays</label><input id="a-pays" name="pays" value="France" />
+              </div>
+              <div class="field">
+                <label for="a-profession">Profession</label><input id="a-profession" name="profession" />
+              </div>
+              <div class="field full">
+                <label for="qualite">Qualité de membre</label
+                ><select id="qualite" name="qualite">
                   <option>Membre actif · 10 €</option>
                   <option>Membre partenaire · 50 €</option>
                   <option>Membre sympathisant · prix libre</option>
                 </select>
               </div>
               <div class="field full">
-                <label>Compétences que tu souhaites acquérir</label><textarea></textarea>
+                <label for="a-competences_acquerir">Compétences que tu souhaites acquérir</label
+                ><textarea id="a-competences_acquerir" name="competences_acquerir"></textarea>
               </div>
               <div class="field full">
-                <label>Compétences que tu souhaites partager</label><textarea></textarea>
+                <label for="a-competences_partager">Compétences que tu souhaites partager</label
+                ><textarea id="a-competences_partager" name="competences_partager"></textarea>
               </div>
             </div>
             <button class="btn btn-lg btn-strong mt24" type="submit">Envoyer ma demande</button>

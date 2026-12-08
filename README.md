@@ -64,7 +64,7 @@ Police : Bricolage Grotesque (Google Fonts).
 
 Tout ce qui n'est pas encore relié affiche un petit message au clic (attribut `data-toast` dans le HTML) :
 
-- **Formulaires** (contact, adhésion, procuration) : vérifient les champs puis affichent une confirmation, mais n'envoient rien. À relier à un service d'envoi (Formspree, HelloAsso, outil de l'asso…).
+- **Formulaires** (contact, adhésion, procuration) : tant qu'ils ne sont pas reliés à un service d'envoi, ils l'annoncent clairement et n'affichent jamais de confirmation. Pour les activer, créer un formulaire sur un service comme [Formspree](https://formspree.io) et coller son adresse dans l'attribut `data-endpoint` de la balise `<form>` (`contact.html`, `adherer.html`, `asso.html`). La confirmation ne s'affiche qu'après une réponse positive du service.
 - **Liens externes** : Facebook, HelloAsso, aremdt.org, espace de paiement.
 - **Médias** : vidéo de présentation, vidéo du projet trame verte et bleue, plan d'accès (la carte des actions est branchée, voir plus bas).
 - **Contenus** : photos de l'équipe, logos des partenaires, PDF (bulletin d'adhésion, charte AREMDT), pages Mentions légales / Confidentialité / Plan du site.
