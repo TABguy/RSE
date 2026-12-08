@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Un site éco-conçu — Citoyens de la Terre</title>
+    <meta
+      name="description"
+      content="Comment ce site a été éco-conçu : un site léger, noté A sur EcoIndex, pour une faible empreinte carbone. Nos choix concrets et l'impact estimé."
+    />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      /* Styles propres à cette page, pour ne pas alourdir la feuille globale */
+      .grade {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1;
+        flex: none;
+      }
+      .grade-d {
+        background: var(--sable);
+        color: var(--ardoise);
+        border: 2px solid var(--border);
+      }
+      .grade-a {
+        background: var(--accent-strong);
+        color: var(--creme);
+      }
+      .score-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .score-head .s {
+        font-size: 14px;
+        color: var(--text-soft);
+      }
+      .score-head .s b {
+        display: block;
+        font-size: 20px;
+        color: var(--text);
+      }
+      .metrics {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+      }
+      .metrics li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        font-size: 15px;
+      }
+      .metrics li span:last-child {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .delta {
+        display: inline-block;
+        margin-left: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent-strong);
+      }
+    </style>
+  </head>
+  <body data-page="eco-conception">
+    <header class="hdr">
+      <div class="wrap">
+        <a aria-label="Accueil" class="brand" href="index.html">
+          <img alt="" height="52" src="assets/img/logo.svg" width="52" />
+          citoyens de la terre
+        </a>
+        <button
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Menu"
+          class="burger"
+          id="burger"
+          type="button"
+        >
+          <img alt="" height="22" src="assets/icons/menu.svg" width="22" />
+        </button>
+        <nav class="nav" id="nav">
+          <a class="lnk" href="asso.html">L'asso</a>
+          <a class="lnk" href="actions.html">Actions</a>
+          <a class="lnk" href="actus.html">Actus</a>
+          <a class="lnk" href="contact.html">Contact</a>
+          <a class="btn btn-accent" href="adherer.html">Adhérer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap sec-sm">
+        <div class="eyebrow mt40">Notre démarche</div>
+        <h1 class="h-page mt16 mw-820">Un site pensé pour peser le moins possible.</h1>
+        <p class="lead mt32 mw-760">
+          Un site web a une empreinte réelle : électricité, données transférées, fabrication des appareils.
+          Pour ce nouveau site, on a fait un choix simple — aller à l'essentiel, pour des pages plus légères,
+          plus rapides et plus sobres.
+        </p>
+        <div class="row mt32 gap-8">
+          <span class="pill">Note A sur EcoIndex</span><span class="pill">Pages très légères</span
+          ><span class="pill">Faible empreinte carbone</span>
+        </div>
+      </div>
+
+      <div class="on-soft py-88">
+        <div class="wrap">
+          <div class="eyebrow">Le résultat</div>
+          <h2 class="h2s mt16">Une page notée A.</h2>
+          <p class="txt mt16 fs-19 mw-700">
+            On a mesuré le site avec EcoIndex, l'outil du collectif Green IT, qui note une page de A à G selon
+            son impact. Le nouveau site obtient la meilleure note.
+          </p>
+          <div class="g2 gap-48 mt40 items-start">
+            <div class="card c-white r-24">
+              <div class="score-head">
+                <span class="grade grade-d">D</span>
+                <span class="s">Ancien site<b>Note D</b></span>
+              </div>
+              <ul class="metrics">
+                <li><span>Poids d'une page</span><span>3,14 Mo</span></li>
+                <li><span>CO₂e par page vue</span><span>1,92 g</span></li>
+              </ul>
+            </div>
+            <div class="card c-white r-24">
+              <div class="score-head">
+                <span class="grade grade-a">A</span>
+                <span class="s">Nouveau site<b>Note A</b></span>
+              </div>
+              <ul class="metrics">
+                <li><span>Poids d'une page</span><span>0,14 Mo<span class="delta">−95 %</span></span></li>
+                <li><span>CO₂e par page vue</span><span>1,29 g<span class="delta">−33 %</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="txt mt24 fs-15 mw-700">
+            Résultat : des pages jusqu'à vingt fois plus légères, pour la même qualité de contenu.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap sec">
+        <div class="eyebrow">Nos choix</div>
+        <h2 class="h2s mt16">Concrètement, qu'est-ce qu'on a fait ?</h2>
+        <div class="g3 gap-20 mt40">
+          <div class="card c-soft r-20">
+            <h3>Des pages qui vont à l'essentiel</h3>
+            <p class="txt mt8">
+              Pas de superflu : les pages se chargent vite et restent simples à utiliser.
+            </p>
+          </div>
+          <div class="card c-soft r-20">
+            <h3>Peu de fichiers à charger</h3>
+            <p class="txt mt8">
+              Une seule police, des icônes légères : moins de téléchargements, donc moins d'énergie.
+            </p>
+          </div>
+          <div class="card c-soft r-20">
+            <h3>Rien de lourd sans ton accord</h3>
+            <p class="txt mt8">
+              Aucune vidéo ni traceur chargés d'office. La vidéo et la carte ne s'affichent que si tu cliques.
+            </p>
+          </div>
+          <div class="card c-soft r-20">
+            <h3>Des images allégées</h3>
+            <p class="txt mt8">
+              À la bonne taille pour ton écran, sans alourdir inutilement les pages.
+            </p>
+          </div>
+          <div class="card c-soft r-20">
+            <h3>Facile à faire vivre</h3>
+            <p class="txt mt8">
+              L'équipe de l'association met le site à jour elle-même, simplement.
+            </p>
+          </div>
+          <div class="card c-soft r-20">
+            <h3>Une exigence tenue dans la durée</h3>
+            <p class="txt mt8">
+              On garde le site léger et sobre à chaque évolution, avec la note A comme objectif.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="on-soft py-88">
+        <div class="wrap g2 gap-48 items-start">
+          <div>
+            <div class="eyebrow">Ce que ça représente</div>
+            <h2 class="h2s mt16">Un impact concret, pas juste une note.</h2>
+            <p class="txt mt24 fs-19 mw-500">
+              Sur une année, alléger les pages permet d'éviter l'équivalent d'environ 115 km en voiture, rien
+              que pour l'affichage du site. Un petit geste à l'échelle de l'association, mais cohérent avec ce
+              qu'elle défend.
+            </p>
+            <p class="txt mt16 fs-15 mw-500">
+              On s'appuie sur EcoIndex, l'outil de référence du collectif Green IT, et on suit les bonnes
+              pratiques d'écoconception et d'accessibilité.
+            </p>
+          </div>
+          <div class="flex col gap-16">
+            <div class="card c-strong r-24">
+              <div class="big">−95 %</div>
+              <p class="txt mt8">de données transférées par page</p>
+            </div>
+            <div class="card c-accent r-24">
+              <div class="big">−33 %</div>
+              <p class="txt mt8">de CO₂e par page vue</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap sec">
+        <div class="cta-dash">
+          <div>
+            <h2 class="h2s">Une démarche qui te parle ?</h2>
+            <p class="txt mt12 fs-19 mw-500">
+              Soutiens une association qui agit pour le territoire, jusque dans la façon dont elle fait son
+              site.
+            </p>
+          </div>
+          <a class="btn btn-lg btn-accent" href="adherer.html">Soutenir la démarche</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap">
+        <div class="ftr-grid">
+          <div>
+            <div class="fw-800 fs-22">citoyens de la terre</div>
+            <p class="txt mt12">36 traverse des Fabres<br />13011 Marseille</p>
+          </div>
+          <div>
+            <h4>Nous écrire</h4>
+            <p class="txt mt12">06 61 77 29 00<br />contact@citoyensdelaterre.org</p>
+            <a class="u accent mt8 ib fw-700" href="contact.html">Formulaire de contact →</a>
+          </div>
+          <div>
+            <h4>Nous suivre</h4>
+            <a class="u accent mt12 ib fw-700" data-toast="Lien Facebook à ajouter." href="#">Facebook →</a>
+          </div>
+        </div>
+        <div class="eco">
+          <img alt="" height="28" src="assets/icons/eco.svg" width="28" />
+          <p>
+            <b>Site éco-conçu.</b>
+            <span class="txt"
+              >Une seule police, icônes en SVG, aucune vidéo ni tracker, pages légères notées A sur
+              EcoIndex.</span
+            >
+            <a class="u accent fw-700" href="eco-conception.html">En savoir plus →</a>
+          </p>
+        </div>
+        <div class="legal mt32">
+          <a data-toast="Page « Mentions légales » à rédiger." href="#">Mentions légales</a
+          ><a data-toast="Page « Confidentialité » à rédiger." href="#">Confidentialité</a
+          ><a data-toast="Plan du site à venir." href="#">Plan du site</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>
