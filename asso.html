@@ -280,39 +280,46 @@
           <form
             class="form c-white"
             data-form=""
+            data-endpoint=""
             data-ok="Procuration envoyée"
-            data-ok-text="Merci ! Ta procuration pour l'AG du 13 juin 2026 a bien été enregistrée (démo : rien n'est réellement envoyé)."
+            data-ok-text="Merci ! Ta procuration pour l'AG du 13 juin 2026 a bien été enregistrée."
             novalidate=""
           >
             <div class="fgrid">
               <div class="field">
-                <label>Nom *</label><input name="nom" required="" /><span class="err">Champ obligatoire</span>
+                <label for="p-nom">Nom *</label><input id="p-nom" name="nom" required="" /><span class="err"
+                  >Champ obligatoire</span
+                >
               </div>
               <div class="field">
-                <label>Prénom *</label><input name="prenom" required="" /><span class="err"
+                <label for="p-prenom">Prénom *</label><input id="p-prenom" name="prenom" required="" /><span
+                  class="err"
                   >Champ obligatoire</span
                 >
               </div>
               <div class="field full">
-                <label>Qualité de membre *</label
-                ><select required="">
+                <label for="p-qualite">Qualité de membre *</label
+                ><select id="p-qualite" name="qualite" required="">
                   <option>Membre actif</option>
                   <option>Membre partenaire</option>
                   <option>Membre sympathisant</option>
                 </select>
               </div>
               <div class="field full">
-                <label>E-mail *</label><input required="" type="email" /><span class="err"
+                <label for="p-email">E-mail *</label
+                ><input id="p-email" name="email" required="" type="email" /><span class="err"
                   >E-mail valide obligatoire</span
                 >
               </div>
               <div class="field full">
-                <label>Je donne procuration à (nom et prénom) *</label><input required="" /><span class="err"
+                <label for="p-mandataire">Je donne procuration à (nom et prénom) *</label
+                ><input id="p-mandataire" name="mandataire" required="" /><span class="err"
                   >Champ obligatoire</span
                 >
               </div>
               <div class="field full">
-                <label>Date *</label><input required="" type="date" /><span class="err"
+                <label for="p-date">Date *</label
+                ><input id="p-date" name="date" required="" type="date" /><span class="err"
                   >Champ obligatoire</span
                 >
               </div>
