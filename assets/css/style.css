@@ -1533,3 +1533,29 @@ main {
   border-color: var(--accent-strong);
   color: var(--accent-strong);
 }
+
+/* ---------- Accueil : dernières actualités (data/actualites.json) ---------- */
+.pb-0 {
+  padding-bottom: 0 !important;
+}
+.actu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.2s;
+}
+.actu:hover {
+  transform: translateY(-3px);
+}
+.actu-resume {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.actu-lire {
+  margin-top: auto;
+  padding-top: 16px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
