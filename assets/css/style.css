@@ -1571,18 +1571,11 @@ main {
   padding: 28px;
 }
 .partner-logo {
-  height: 96px;
-  border: 1px dashed var(--border);
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  color: var(--text-soft);
-  font-size: 13px;
-  text-align: center;
-  padding: 8px;
+  display: flex;
+  justify-content: center;
 }
 .partner-logo img {
-  max-height: 64px;
+  height: 140px;
   width: auto;
 }
 .partner-title {
@@ -1596,6 +1589,6 @@ main {
     padding: 22px;
   }
   .partner-logo {
-    width: 180px;
+    justify-content: flex-start;
   }
 }
