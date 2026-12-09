@@ -1589,18 +1589,6 @@ main {
   font-size: 24px;
   line-height: 1.2;
 }
-.partner-steps {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  color: var(--text-soft);
-  font-size: 15px;
-}
-.partner-steps b {
-  color: var(--text);
-}
 @media (max-width: 640px) {
   .partner-band {
     grid-template-columns: 1fr;
