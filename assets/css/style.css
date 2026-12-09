@@ -104,8 +104,22 @@ svg {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg-soft);
-  border-bottom: 1px solid var(--border);
+  background: var(--strong);
+  border-bottom: 1px solid var(--strong);
+}
+/* En-tête bleu encre : texte crème, page active en azur soulignée */
+.hdr .brand,
+.hdr .nav a.lnk {
+  color: var(--on-strong);
+}
+.hdr .brand img {
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--on-strong);
+}
+.nav a.lnk.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 .hdr .wrap {
   display: flex;
@@ -134,10 +148,10 @@ svg {
   transition: color 0.15s;
 }
 .nav a.lnk:hover {
-  color: var(--accent-strong);
+  color: var(--accent);
 }
 .nav a.lnk.active {
-  color: var(--accent-strong);
+  color: var(--accent);
   font-weight: 700;
 }
 .nav .btn {
@@ -146,8 +160,8 @@ svg {
 .burger {
   display: none;
   background: none;
-  border: 1px solid var(--border);
-  color: var(--text);
+  border: 1px solid rgba(248, 243, 232, 0.35);
+  color: var(--on-strong);
   border-radius: 999px;
   width: 48px;
   height: 48px;
@@ -1150,7 +1164,7 @@ main {
     top: 88px;
     left: 0;
     right: 0;
-    background: var(--bg-soft);
+    background: var(--strong);
     flex-direction: column;
     align-items: stretch;
     padding: 16px 24px 24px;
