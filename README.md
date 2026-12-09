@@ -90,6 +90,20 @@ GitHub Pages ou un petit serveur local (`python3 -m http.server`).
 Le lien d'inscription du deuxième événement est un lien générique HelloAsso, à remplacer.
 
 
+## CMS : les actualités
+
+Les articles d'actualité sont stockés dans `data/actualites.json` et affichés par
+`assets/js/actualites.js` :
+
+- **Accueil** : la section « Les dernières nouvelles » montre les 4 articles les plus récents,
+  toutes rubriques confondues (nombre réglable avec l'attribut `data-limit` de `#dernieres-actus`) ;
+- page **Actualités** : chaque article apparaît dans sa rubrique (Rencontres, En Provence,
+  Citoyenneté · Jeunesse, En Méditerranée), du plus récent au plus ancien.
+
+Dans Pages CMS, le formulaire s'appelle « Actualités (articles) » : titre, date, rubrique,
+résumé et un lien « En savoir plus » facultatif. Comme pour les événements, le texte saisi
+est échappé et le contenu écrit dans le HTML reste affiché si le fichier ne peut pas être lu.
+
 ## Page « Éco-conception »
 
 `eco-conception.html` présente, pour l'association et ses partenaires, comment le site

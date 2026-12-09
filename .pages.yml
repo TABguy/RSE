@@ -1,7 +1,10 @@
 # Configuration de Pages CMS (https://pagescms.org)
-# Les bénévoles modifient data/evenements.json via un formulaire,
-# sans toucher au code. Le site lit ce fichier et affiche les événements
-# sur l'accueil (agenda) et sur la page Actualités.
+# Les bénévoles modifient les fichiers de data/ via des formulaires,
+# sans toucher au code :
+# - data/evenements.json : agenda de l'accueil et événements de la page Actualités ;
+# - data/actualites.json : « Les dernières nouvelles » de l'accueil (les 4 plus
+#   récentes) et les rubriques de la page Actualités ;
+# - data/points.json : points de la carte.
 content:
   - name: evenements
     label: Événements
@@ -79,3 +82,41 @@ content:
         label: Longitude (ex. 5.37)
         type: number
         required: true
+
+  - name: actualites
+    label: Actualités (articles)
+    type: file
+    path: data/actualites.json
+    format: json
+    list: true
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: rubrique
+        label: Rubrique
+        description: Section de la page Actualités où l'article apparaît. Les 4 articles les plus récents s'affichent aussi sur l'accueil.
+        type: select
+        required: true
+        options:
+          values:
+            - name: rencontres
+              label: Rencontres Citoyens de la Terre
+            - name: provence
+              label: En Provence
+            - name: jeunesse
+              label: Citoyenneté · Jeunesse
+            - name: mediterranee
+              label: En Méditerranée
+      - name: resume
+        label: Résumé (2 ou 3 phrases)
+        type: text
+      - name: lien
+        label: Lien « En savoir plus » (facultatif)
+        description: Adresse complète d'une page externe (https://…) ou nom d'une page du site (ex. actions.html).
+        type: string
