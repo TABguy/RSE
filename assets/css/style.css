@@ -1560,26 +1560,54 @@ main {
   color: var(--accent-strong);
 }
 
-/* ---------- Éco-conception : partenariat étudiant ---------- */
+/* ---------- Éco-conception : partenariat étudiant (encart discret) ---------- */
+.partner-band {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+}
 .partner-logo {
-  height: 120px;
+  height: 96px;
   border: 1px dashed var(--border);
   border-radius: 16px;
   display: grid;
   place-items: center;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px;
 }
 .partner-logo img {
-  max-height: 72px;
+  max-height: 64px;
   width: auto;
 }
-.person-compact .ph {
-  aspect-ratio: auto;
-  width: 72px;
-  height: 72px;
-  border-radius: 999px;
+.partner-title {
+  font-size: 24px;
+  line-height: 1.2;
 }
-.person-compact .ph b {
-  font-size: 26px;
+.partner-steps {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+.partner-steps b {
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .partner-band {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+  .partner-logo {
+    width: 180px;
+  }
 }
