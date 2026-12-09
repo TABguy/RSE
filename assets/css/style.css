@@ -1559,3 +1559,27 @@ main {
   font-weight: 700;
   color: var(--accent-strong);
 }
+
+/* ---------- Éco-conception : partenariat étudiant ---------- */
+.partner-logo {
+  height: 120px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+.partner-logo img {
+  max-height: 72px;
+  width: auto;
+}
+.person-compact .ph {
+  aspect-ratio: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+}
+.person-compact .ph b {
+  font-size: 26px;
+}
