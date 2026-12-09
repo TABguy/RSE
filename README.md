@@ -54,6 +54,10 @@ Les couleurs sont définies une seule fois en haut du fichier, en deux étages :
 | `--strong`        | bleu encre `#13294b` | boutons et cartes foncés                       |
 
 Pour changer l'ambiance du site, il suffit de modifier ces variables.
+
+Les pages chargent `assets/css/style.css?v=AAAA-MM-JJ`. Après une modification de `style.css`,
+changer cette date dans les 7 pages HTML : les navigateurs rechargent alors la nouvelle feuille
+de style au lieu de garder l'ancienne en cache.
 Les classes portent le nom de leur rôle, pas de leur couleur : `btn-accent`, `btn-strong`,
 `btn-outline`, `c-accent`, `c-soft`, `c-strong`, `on-soft`…
 Les icônes (`assets/icons/`) ont leur couleur inscrite dans le fichier SVG.

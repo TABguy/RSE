@@ -1583,12 +1583,16 @@ main {
   line-height: 1.2;
 }
 @media (max-width: 640px) {
+  /* sur mobile, le logo reste à gauche du texte, en plus petit */
   .partner-band {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 22px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
   }
-  .partner-logo {
-    justify-content: flex-start;
+  .partner-logo img {
+    height: 104px;
+  }
+  .partner-title {
+    font-size: 20px;
   }
 }
