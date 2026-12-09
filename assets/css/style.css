@@ -1583,6 +1583,7 @@ main {
   line-height: 1.2;
 }
 @media (max-width: 640px) {
+  /* sur téléphone, le logo passe au-dessus du texte */
   .partner-band {
     grid-template-columns: 1fr;
     gap: 20px;
