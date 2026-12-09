@@ -95,7 +95,7 @@ Le lien d'inscription du deuxième événement est un lien générique HelloAsso
 Les articles d'actualité sont stockés dans `data/actualites.json` et affichés par
 `assets/js/actualites.js` :
 
-- **Accueil** : la section « Les dernières nouvelles » montre les 4 articles les plus récents,
+- **Accueil** : la section « Les dernières nouvelles », placée juste avant « Notre méthode », montre les 4 articles les plus récents,
   toutes rubriques confondues (nombre réglable avec l'attribut `data-limit` de `#dernieres-actus`) ;
 - page **Actualités** : chaque article apparaît dans sa rubrique (Rencontres, En Provence,
   Citoyenneté · Jeunesse, En Méditerranée), du plus récent au plus ancien.
