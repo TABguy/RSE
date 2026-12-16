@@ -1,0 +1,6 @@
+Photos illustrant la page Nos actions (actions.html) — plafond éco-conception : 5 à 6 photos max.
+Format WebP léger (~25 à 60 Ko par photo), redimensionné à la taille réelle d'affichage :
+- 640 × 380 / 640 × 420 px pour les photos en grille 2 colonnes (.g2) ;
+- 1080 × 440 / 1080 × 460 px pour les bandeaux pleine largeur (.photo-wide).
+Toujours renseigner width, height, alt, loading="lazy" et decoding="async".
+

@@ -1607,3 +1607,29 @@ main {
     justify-content: flex-start;
   }
 }
+
+/* ---------- Actions : photos de terrain éco-conçues ---------- */
+.photo-fig {
+  margin: 0;
+}
+.photo-fig img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  object-fit: cover;
+  background: var(--bg-soft);
+}
+.photo-wide img {
+  max-height: 440px;
+}
+.photo-fig figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+.c-accent .photo-fig figcaption,
+.c-accent2 .photo-fig figcaption {
+  color: var(--text);
+  font-weight: 500;
+}
