@@ -81,6 +81,54 @@
     });
   }
 
+  /* ---------- Page Actions : agrandir une carte photo au-dessus des autres ---------- */
+  var photoGrid = document.getElementById("photo-grid");
+  if (photoGrid) {
+    var photoCards = photoGrid.querySelectorAll(".photo-card");
+
+    function fermerPhotos() {
+      photoGrid.classList.remove("has-open");
+      photoCards.forEach(function (c) {
+        c.classList.remove("is-open");
+        c.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function ouvrirPhoto(card) {
+      var dejaOuverte = card.classList.contains("is-open");
+      fermerPhotos();
+      if (dejaOuverte) return;
+      photoGrid.classList.add("has-open");
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded", "true");
+      var section = document.getElementById("en-images") || photoGrid;
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    photoGrid.addEventListener("click", function (e) {
+      if (e.target.closest(".photo-jump")) return;
+      if (e.target.closest(".photo-close")) {
+        e.stopPropagation();
+        fermerPhotos();
+        return;
+      }
+      var card = e.target.closest(".photo-card");
+      if (!card || card.classList.contains("is-open")) return;
+      ouvrirPhoto(card);
+    });
+
+    photoGrid.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        fermerPhotos();
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("photo-card")) {
+        e.preventDefault();
+        ouvrirPhoto(e.target);
+      }
+    });
+  }
+
   /* ---------- Formulaires ---------- */
   // Chaque formulaire envoie ses données à l'adresse indiquée dans son
   // attribut data-endpoint (par exemple une adresse Formspree :
