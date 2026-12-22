@@ -1,0 +1,8 @@
+5 photos phares illustrant par thème les activités de l'association sur actions.html (section #en-images).
+Éco-conception : format uniforme 680 × 425 px en WebP léger (~37 à 67 Ko, 265 Ko au total contre 9 Mo en JPEG).
+Au clic sur une carte, la même image déjà en mémoire s'affiche en grand en haut de la grille (0 requête réseau ni élément DOM dupliqué) :
+- theme-formation-jeunes.webp          → Jeunesse · Formation-action
+- theme-trame-huveaune.webp            → Trame verte & bleue · Huveaune
+- theme-entreprises-rse.webp           → Entreprises · RSE
+- theme-intelligence-territoriale.webp → Intelligence territoriale · Symbiose Vallée
+- theme-cooperation-mediterranee.webp  → Coopération méditerranéenne (Maroc)
