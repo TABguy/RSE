@@ -822,6 +822,25 @@ main {
   color: var(--text-soft);
   font-size: 13px;
 }
+img.ph {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.logo-box img {
+  max-width: 82%;
+  max-height: 60px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.video-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 24px;
+  background: var(--strong);
+}
 .pgroup {
   font-size: 22px;
   font-weight: 700;

@@ -1,13 +1,30 @@
 # Configuration de Pages CMS (https://pagescms.org)
-# Les bénévoles modifient les fichiers de data/ via des formulaires,
-# sans toucher au code :
-# - data/evenements.json : agenda de l'accueil et événements de la page Actualités ;
-# - data/actualites.json : « Les dernières nouvelles » de l'accueil (les 4 plus
-#   récentes) et les rubriques de la page Actualités ;
-# - data/points.json : points de la carte.
+# Permet à l'association de modifier sans coder :
+# - Les grandes pages du site (Accueil, L'association, Nos actions, Adhérer)
+# - Les coordonnées, réseaux sociaux et formulaires (Contact & Coordonnées)
+# - Les contenus réguliers (Événements, Actualités, Points de la carte)
+# - Les images (assets/img/) et documents PDF (docs/)
+
+media:
+  - name: images
+    label: Images du site
+    input: assets/img
+    output: assets/img
+    extensions: [webp, avif, svg, jpg, jpeg, png]
+    rename: safe
+  - name: documents
+    label: Documents PDF
+    input: docs
+    output: docs
+    extensions: [pdf]
+    rename: safe
+
 content:
+  # =========================================================================
+  # 1. CONTENUS RÉGULIERS (Agenda, Actualités, Carte)
+  # =========================================================================
   - name: evenements
-    label: Événements
+    label: Événements (Agenda)
     type: file
     path: data/evenements.json
     format: json
@@ -35,6 +52,44 @@ content:
         type: string
       - name: lien_inscription
         label: Lien d'inscription (HelloAsso…)
+        type: string
+
+  - name: actualites
+    label: Actualités (Articles)
+    type: file
+    path: data/actualites.json
+    format: json
+    list: true
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: rubrique
+        label: Rubrique
+        description: Section de la page Actualités où l'article apparaît. Les 4 articles les plus récents s'affichent aussi sur l'accueil.
+        type: select
+        required: true
+        options:
+          values:
+            - name: rencontres
+              label: Rencontres Citoyens de la Terre
+            - name: provence
+              label: En Provence
+            - name: jeunesse
+              label: Citoyenneté · Jeunesse
+            - name: mediterranee
+              label: En Méditerranée
+      - name: resume
+        label: Résumé (2 ou 3 phrases)
+        type: text
+      - name: lien
+        label: Lien « En savoir plus » (facultatif)
+        description: Adresse complète d'une page externe (https://…) ou nom d'une page du site (ex. actions.html).
         type: string
 
   - name: points_carte
@@ -83,40 +138,671 @@ content:
         type: number
         required: true
 
-  - name: actualites
-    label: Actualités (articles)
+  # =========================================================================
+  # 2. GRANDES PAGES DU SITE
+  # =========================================================================
+  - name: page_accueil
+    label: Page — Accueil
     type: file
-    path: data/actualites.json
+    path: data/page-accueil.json
     format: json
-    list: true
     fields:
-      - name: titre
-        label: Titre
-        type: string
-        required: true
-      - name: date
-        label: Date
-        type: date
-        required: true
-      - name: rubrique
-        label: Rubrique
-        description: Section de la page Actualités où l'article apparaît. Les 4 articles les plus récents s'affichent aussi sur l'accueil.
-        type: select
-        required: true
-        options:
-          values:
-            - name: rencontres
-              label: Rencontres Citoyens de la Terre
-            - name: provence
-              label: En Provence
-            - name: jeunesse
-              label: Citoyenneté · Jeunesse
-            - name: mediterranee
-              label: En Méditerranée
-      - name: resume
-        label: Résumé (2 ou 3 phrases)
-        type: text
-      - name: lien
-        label: Lien « En savoir plus » (facultatif)
-        description: Adresse complète d'une page externe (https://…) ou nom d'une page du site (ex. actions.html).
-        type: string
+      - name: hero
+        label: En-tête de l'accueil (Hero)
+        type: object
+        fields:
+          - name: pastille
+            label: Pastille territoriale
+            type: string
+          - name: titre_ligne1
+            label: Grand titre (1re ligne)
+            type: string
+            required: true
+          - name: titre_accent
+            label: Grand titre (2e ligne en bleu)
+            type: string
+          - name: intro
+            label: Texte de présentation
+            type: text
+          - name: bouton_principal
+            label: Texte du bouton principal (Adhérer)
+            type: string
+          - name: bouton_secondaire
+            label: Texte du bouton secondaire (Actions)
+            type: string
+
+      - name: combats
+        label: Les 3 combats (encarts à droite du titre)
+        type: object
+        list: true
+        fields:
+          - name: surtitre
+            label: Petit titre (ex. Combat n°1)
+            type: string
+          - name: titre
+            label: Texte (saut de ligne possible)
+            type: text
+
+      - name: chiffres
+        label: Les 4 chiffres & repères clés
+        type: object
+        list: true
+        fields:
+          - name: valeur
+            label: Chiffre ou mot-clé (ex. ~25 ans, ESUS)
+            type: string
+          - name: legende
+            label: Légende
+            type: string
+
+      - name: methode
+        label: Section « Notre méthode »
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre de la section
+            type: string
+          - name: intro
+            label: Texte d'introduction
+            type: text
+          - name: profils
+            label: Cartes par public (Citoyen, Entreprise, Territoire)
+            type: object
+            list: true
+            fields:
+              - name: icone
+                label: Chemin de l'icône SVG
+                type: string
+              - name: titre
+                label: Titre de la carte
+                type: string
+              - name: texte
+                label: Description
+                type: text
+
+      - name: terrain
+        label: Section « Sur le terrain » & Photo centrale
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: photo
+            label: Photo centrale de terrain
+            description: "Éco-conception : privilégier une image .webp légère (< 100 Ko, env. 960 × 480 px)."
+            type: image
+            options:
+              media: images
+          - name: photo_alt
+            label: Description de l'image (accessibilité)
+            type: string
+          - name: photo_lieu
+            label: Lieu en gras sous la photo
+            type: string
+          - name: photo_legende
+            label: Légende sous la photo
+            type: string
+          - name: volets
+            label: Les 4 grandes cartes d'actions
+            type: object
+            list: true
+            fields:
+              - name: badge
+                label: Badge
+                type: string
+              - name: titre
+                label: Titre
+                type: string
+              - name: texte
+                label: Texte
+                type: text
+              - name: lien
+                label: Lien cible
+                type: string
+
+      - name: adhesion_cta
+        label: Bandeau d'adhésion en bas de page
+        type: object
+        fields:
+          - name: titre
+            label: Titre
+            type: text
+          - name: texte
+            label: Texte
+            type: text
+          - name: bouton
+            label: Texte du bouton
+            type: string
+
+  - name: page_asso
+    label: Page — L'association
+    type: file
+    path: data/page-asso.json
+    format: json
+    fields:
+      - name: intro
+        label: Introduction de la page
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Grand titre
+            type: string
+            required: true
+          - name: texte
+            label: Texte de présentation
+            type: text
+          - name: pastilles
+            label: Pastilles clés (ex. Association loi 1901, Agréée ESUS…)
+            type: string
+            list: true
+
+      - name: valeurs
+        label: Section « Ce qu'on défend » (Nos valeurs)
+        type: object
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: texte
+            label: Texte d'introduction
+            type: text
+          - name: cartes
+            label: Cartes de valeurs
+            type: object
+            list: true
+            fields:
+              - name: titre
+                label: Nom de la valeur
+                type: string
+              - name: texte
+                label: Explication
+                type: text
+
+      - name: histoire
+        label: Section « Notre histoire » & Vidéo
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: etapes
+            label: Grandes dates de l'association
+            type: object
+            list: true
+            fields:
+              - name: periode
+                label: Année ou période (ex. 2000, Aujourd'hui)
+                type: string
+              - name: texte
+                label: Ce qui s'est passé
+                type: text
+          - name: video_titre
+            label: Titre de l'encart vidéo
+            type: string
+          - name: video_url
+            label: Lien YouTube de la vidéo (chargée uniquement au clic)
+            description: Coller l'adresse YouTube (ex. https://www.youtube.com/watch?v=…). Vide = message d'attente.
+            type: string
+
+      - name: equipe
+        label: Section « Notre équipe » (Conseil d'administration)
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: intro
+            label: Texte d'introduction
+            type: text
+          - name: membres
+            label: Membres de l'équipe
+            description: "Éco-conception : limiter à 5–6 photos en .webp léger (< 45 Ko, format carré 400 × 400 px). Sans photo, les initiales s'affichent proprement."
+            type: object
+            list: true
+            fields:
+              - name: nom
+                label: Prénom et nom
+                type: string
+                required: true
+              - name: initiales
+                label: Initiales (affichées si pas de photo, ex. AF)
+                type: string
+              - name: role
+                label: Rôle dans l'association
+                type: string
+              - name: description
+                label: Domaine / spécialité
+                type: string
+              - name: photo
+                label: Photo (facultative, .webp conseillé)
+                type: image
+                options:
+                  media: images
+                  path: equipe
+
+      - name: partenaires
+        label: Section « Nos partenaires »
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: groupes
+            label: Groupes de partenaires
+            type: object
+            list: true
+            fields:
+              - name: titre
+                label: Nom du groupe
+                type: string
+              - name: sous_titre
+                label: Sous-titre (ex. 21 partenaires)
+                type: string
+              - name: nombre_emplacements
+                label: Nombre de cases par défaut si la liste ci-dessous est vide
+                type: number
+              - name: liste
+                label: Partenaires de ce groupe
+                description: Ajoute les partenaires (nom + logo SVG/WebP léger + lien facultatif).
+                type: object
+                list: true
+                fields:
+                  - name: nom
+                    label: Nom du partenaire
+                    type: string
+                    required: true
+                  - name: logo
+                    label: Logo (.svg ou .webp léger)
+                    type: image
+                    options:
+                      media: images
+                      path: partenaires
+                  - name: lien
+                    label: Site web du partenaire (facultatif)
+                    type: string
+
+      - name: procuration
+        label: Section « Procuration Assemblée Générale »
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre (ex. Procuration AG 2026)
+            type: string
+          - name: texte
+            label: Texte explicatif et date de l'AG
+            type: text
+          - name: mention_rgpd
+            label: Mention RGPD
+            type: text
+
+  - name: page_actions
+    label: Page — Nos actions
+    type: file
+    path: data/page-actions.json
+    format: json
+    fields:
+      - name: intro
+        label: Introduction de la page
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Grand titre
+            type: string
+            required: true
+          - name: texte
+            label: Texte de présentation
+            type: text
+
+      - name: en_images
+        label: Galerie « Sur le terrain, en images » (cartes extensibles)
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre de la galerie
+            type: string
+          - name: cartes
+            label: Cartes photos thématiques
+            description: "Éco-conception : garder environ 5 photos en format .webp léger (~40 à 65 Ko, 680 × 425 px) pour conserver la note EcoIndex A."
+            type: object
+            list: true
+            fields:
+              - name: theme
+                label: Nom du thème (badge)
+                type: string
+                required: true
+              - name: badge_accentue
+                label: Encadrer le badge en foncé
+                type: boolean
+                default: false
+              - name: titre
+                label: Titre de l'action
+                type: string
+                required: true
+              - name: resume
+                label: Description brève (visible sur la carte)
+                type: text
+              - name: detail
+                label: Description complémentaire (affichée quand on clique sur la carte)
+                type: text
+              - name: image
+                label: Photo (.webp léger)
+                type: image
+                options:
+                  media: images
+                  path: actions
+              - name: alt
+                label: Description de la photo (accessibilité)
+                type: string
+              - name: ancre
+                label: Volet détaillé vers lequel renvoie le bouton
+                type: select
+                options:
+                  values:
+                    - value: "#formation"
+                      label: 01 · Formation-action
+                    - value: "#trame"
+                      label: 02 · Trame verte et bleue
+                    - value: "#accompagnement"
+                      label: 03 · Accompagnement des territoires
+                    - value: "#mediterranee"
+                      label: 04 · Coopération méditerranéenne
+
+      - name: formation
+        label: Volet 01 · Formation-action
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: intro
+            label: Texte d'introduction
+            type: text
+          - name: publics
+            label: Les 3 cartes de publics formés
+            type: object
+            list: true
+            fields:
+              - name: titre
+                label: Public
+                type: string
+              - name: texte
+                label: Description
+                type: text
+
+      - name: trame
+        label: Volet 02 · Trame verte et bleue
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: intro
+            label: Texte d'introduction
+            type: text
+          - name: actions
+            label: Les 6 actions sur le terrain
+            type: object
+            list: true
+            fields:
+              - name: numero
+                label: Numéro (01, 02…)
+                type: string
+              - name: titre
+                label: Titre
+                type: string
+              - name: texte
+                label: Description
+                type: text
+          - name: video_url
+            label: Lien YouTube de la vidéo du projet (chargée au clic)
+            type: string
+
+      - name: accompagnement
+        label: Volet 03 · Accompagnement des territoires
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: projets
+            label: Dispositifs et programmes
+            type: object
+            list: true
+            fields:
+              - name: periode
+                label: Période (ex. Depuis 2015)
+                type: string
+              - name: titre
+                label: Nom du programme
+                type: string
+              - name: texte
+                label: Description
+                type: text
+
+      - name: mediterranee
+        label: Volet 04 · Coopération méditerranéenne
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: cultivamed_surtitre
+            label: Cultivamed — Surtitre
+            type: string
+          - name: cultivamed_titre
+            label: Cultivamed — Titre
+            type: string
+          - name: cultivamed_texte
+            label: Cultivamed — Texte
+            type: text
+          - name: aremdt_surtitre
+            label: AREMDT — Surtitre
+            type: string
+          - name: aremdt_titre
+            label: AREMDT — Titre
+            type: string
+          - name: aremdt_texte
+            label: AREMDT — Texte
+            type: text
+          - name: aremdt_site_url
+            label: Lien vers le site aremdt.org (ex. https://www.aremdt.org)
+            type: string
+          - name: charte_pdf
+            label: Fichier PDF de la Charte AREMDT
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+          - name: taza_surtitre
+            label: Parc National de Taza — Surtitre
+            type: string
+          - name: taza_titre
+            label: Parc National de Taza — Titre
+            type: string
+          - name: taza_texte
+            label: Parc National de Taza — Texte
+            type: text
+
+  - name: page_adherer
+    label: Page — Adhérer
+    type: file
+    path: data/page-adherer.json
+    format: json
+    fields:
+      - name: intro
+        label: Introduction de la page
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre_ligne1
+            label: Grand titre (1re ligne)
+            type: string
+          - name: titre_accent
+            label: Grand titre (2e ligne en bleu)
+            type: string
+          - name: texte
+            label: Texte d'introduction
+            type: text
+
+      - name: formules
+        label: Les 3 formules d'adhésion
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom de la formule (ex. Membre actif)
+            type: string
+            required: true
+          - name: tarif
+            label: Tarif affiché (ex. 10 €, 50 €, Prix libre)
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+
+      - name: paiement
+        label: Encart « Paiement en ligne »
+        type: object
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: texte
+            label: Texte explicatif
+            type: text
+          - name: lien_paiement
+            label: Lien vers l'espace de paiement (HelloAsso…)
+            description: Dès que ce lien est rempli, le bouton « Accéder au paiement » devient actif.
+            type: string
+
+      - name: bulletin
+        label: Encart « Bulletin d'adhésion papier (PDF) »
+        type: object
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: texte
+            label: Texte explicatif
+            type: text
+          - name: fichier_pdf
+            label: Fichier PDF du bulletin d'adhésion
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+          - name: libelle_bouton
+            label: Texte du bouton de téléchargement
+            type: string
+
+  - name: contact_coordonnees
+    label: Contact & Coordonnées globales
+    type: file
+    path: data/contact.json
+    format: json
+    fields:
+      - name: page_contact
+        label: En-tête de la page Contact
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: intro
+            label: Texte d'accueil
+            type: text
+
+      - name: coordonnees
+        label: Coordonnées officielles (mises à jour sur tout le site)
+        type: object
+        fields:
+          - name: telephone_affiche
+            label: Téléphone affiché (ex. 06 61 77 29 00)
+            type: string
+          - name: telephone_lien
+            label: Téléphone format international pour l'appel au clic (ex. +33661772900)
+            type: string
+          - name: email
+            label: Adresse e-mail officielle
+            type: string
+          - name: adresse_ligne1
+            label: Adresse (rue)
+            type: string
+          - name: adresse_ligne2
+            label: Code postal et ville
+            type: string
+
+      - name: reseaux_sociaux
+        label: Réseaux sociaux (pied de page & page Contact)
+        description: Dès qu'une adresse https://… est renseignée, le lien s'active automatiquement sur tout le site.
+        type: object
+        fields:
+          - name: facebook
+            label: Page Facebook (https://…)
+            type: string
+          - name: linkedin
+            label: Page LinkedIn (https://…)
+            type: string
+          - name: instagram
+            label: Compte Instagram (https://…)
+            type: string
+
+      - name: formulaires
+        label: Activation des formulaires en ligne (Formspree…)
+        description: Coller ici l'adresse de réception (ex. https://formspree.io/f/xxxxxxx) pour activer chaque formulaire. Tant qu'un champ est vide, le site indique honnêtement au visiteur que le formulaire est inactif.
+        type: object
+        fields:
+          - name: endpoint_contact
+            label: Adresse d'envoi — Formulaire de Contact
+            type: string
+          - name: endpoint_adhesion
+            label: Adresse d'envoi — Demande d'Adhésion
+            type: string
+          - name: endpoint_procuration
+            label: Adresse d'envoi — Procuration AG
+            type: string
