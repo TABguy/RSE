@@ -1,0 +1,37 @@
+{
+  "intro": {
+    "surtitre": "Adhérer",
+    "titre_ligne1": "Prends ta carte",
+    "titre_accent": "de citoyen·ne.",
+    "texte": "Remplis la demande en ligne : on te recontacte vite pour valider ton adhésion. Elle vaut pour l'année civile."
+  },
+  "formules": [
+    {
+      "nom": "Membre actif",
+      "tarif": "10 €",
+      "description": "Personne physique qui participe aux actions de l'association."
+    },
+    {
+      "nom": "Membre partenaire",
+      "tarif": "50 €",
+      "description": "Personne morale (entreprise, asso, collectivité) qui participe aux actions de l'association."
+    },
+    {
+      "nom": "Membre sympathisant",
+      "tarif": "Prix libre",
+      "description": "Personne physique ou morale signataire de la charte EVEIL ou AREMDT."
+    }
+  ],
+  "paiement": {
+    "titre": "Paiement en ligne",
+    "texte": "Protégé par un mot de passe. Nouveaux adhérents : tu le reçois après validation. Anciens adhérents : contactez-nous pour l'obtenir.",
+    "lien_paiement": ""
+  },
+  "bulletin": {
+    "titre": "Tu préfères le papier ?",
+    "texte": "Télécharge le bulletin, remplis-le et renvoie-le avec ton règlement.",
+    "fichier_pdf": "",
+    "libelle_bouton": "Bulletin d'adhésion · PDF 184 Ko"
+  }
+}
+

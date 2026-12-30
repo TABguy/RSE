@@ -1,0 +1,167 @@
+{
+  "intro": {
+    "surtitre": "Nos actions",
+    "titre": "Former. Accompagner. Coopérer. Chercher.",
+    "texte": "On forme des acteurs socio-économiques et des jeunes à la transition écologique et solidaire. On accompagne collectivités et entreprises en intelligence territoriale et en économie circulaire. On coopère en Méditerranée. Et on fait de la recherche-action citoyenne pour partager ce qu'on apprend."
+  },
+  "en_images": {
+    "surtitre": "Sur le terrain, en images",
+    "titre": "Nos activités en 5 thèmes.",
+    "cartes": [
+      {
+        "theme": "Jeunesse · Formation-action",
+        "badge_accentue": true,
+        "titre": "Apprendre la transition en faisant",
+        "resume": "Ateliers pratiques avec les jeunes du territoire — ici la fabrication de bacs autonomes en bois pour accueillir la biodiversité locale.",
+        "detail": "Chaque session mêle geste concret, travail en équipe et compréhension des enjeux écologiques de son propre quartier.",
+        "image": "assets/img/actions/theme-formation-jeunes.webp",
+        "alt": "Jeunes en atelier pratique de menuiserie autour d'un établi lors d'une formation-action",
+        "ancre": "#formation"
+      },
+      {
+        "theme": "Trame verte & bleue · Huveaune",
+        "badge_accentue": false,
+        "titre": "Dépolluer et restaurer le vivant",
+        "resume": "Chantiers collectifs de nettoyage et de tri le long du fleuve Huveaune avec habitants, jeunes et salariés des entreprises voisines.",
+        "detail": "Ces opérations de terrain s'accompagnent de plantations d'espèces méditerranéennes et de parcours pédagogiques entre les Calanques et le Garlaban.",
+        "image": "assets/img/actions/theme-trame-huveaune.webp",
+        "alt": "Groupe de bénévoles et salariés réunis après une opération de dépollution des berges de l'Huveaune",
+        "ancre": "#trame"
+      },
+      {
+        "theme": "Entreprises · RSE",
+        "badge_accentue": false,
+        "titre": "Former dirigeants et équipes",
+        "resume": "Sessions hors les murs pour accompagner chefs d'entreprise et acteurs économiques vers l'économie circulaire et la RSE.",
+        "detail": "Menées notamment avec l'Institut Régional des Chefs d'Entreprise, nos formations partent des réalités du métier pour transformer durablement les pratiques.",
+        "image": "assets/img/actions/theme-entreprises-rse.webp",
+        "alt": "Groupe de dirigeants et responsables d'entreprises en formation RSE en extérieur",
+        "ancre": "#formation"
+      },
+      {
+        "theme": "Intelligence territoriale",
+        "badge_accentue": false,
+        "titre": "Faire coopérer le territoire",
+        "resume": "Tables rondes Symbiose Vallée réunissant entreprises, associations et collectivités pour créer des synergies autour de l'eau et des ressources.",
+        "detail": "En mettant autour de la même table celles et ceux qui vivent et travaillent sur un même bassin, on fait émerger des solutions locales d'économie circulaire.",
+        "image": "assets/img/actions/theme-intelligence-territoriale.webp",
+        "alt": "Participants réunis autour de tables rondes lors d'un atelier d'intelligence territoriale Symbiose Vallée",
+        "ancre": "#accompagnement"
+      },
+      {
+        "theme": "Coopération méditerranéenne",
+        "badge_accentue": true,
+        "titre": "Agir d'une rive à l'autre",
+        "resume": "Formation-action agricole et adaptation au changement climatique sur le terrain avec nos partenaires en Méditerranée, ici au Maroc.",
+        "detail": "À travers Cultivamed et le réseau AREMDT, agriculteurs, chercheurs et citoyens partagent leurs savoirs entre France, Maroc, Tunisie, Algérie et Égypte.",
+        "image": "assets/img/actions/theme-cooperation-mediterranee.webp",
+        "alt": "Agriculteurs travaillant une parcelle arborée en agroécologie lors d'une action de coopération au Maroc",
+        "ancre": "#mediterranee"
+      }
+    ]
+  },
+  "formation": {
+    "surtitre": "01 · Formations & actions citoyennes",
+    "titre": "Formation-action",
+    "intro": "Comprendre les enjeux locaux et planétaires de la transition, gagner des compétences concrètes pour son métier, et apprendre à gérer la complexité. Nos sessions misent sur l'intelligence collective : les ressources de chacun, l'innovation et la dynamique de groupe.",
+    "publics": [
+      {
+        "titre": "Acteurs socio-économiques",
+        "texte": "Dirigeants et équipes formés à l'économie circulaire, à la RSE et à l'ESS, avec l'Institut Régional des Chefs d'Entreprise (certifié Qualiopi)."
+      },
+      {
+        "titre": "Écoles & universités",
+        "texte": "Management de l'entrepreneuriat citoyen : ESS, économie circulaire, tourisme durable, intelligence collective territoriale. Avec l'IAE de Toulon et l'IUAR d'Aix-Marseille."
+      },
+      {
+        "titre": "Éducation à la citoyenneté",
+        "texte": "Interventions auprès des jeunes et de leurs accompagnateurs : environnement, développement, citoyenneté, en valorisant la diversité de chacun."
+      }
+    ]
+  },
+  "trame": {
+    "surtitre": "02 · Écologie territoriale",
+    "titre": "Tisser une trame verte et bleue",
+    "intro": "Depuis 2022, avec l'écosystème Symbiose Vallée, on agit pour préserver l'eau et la biodiversité dans la Basse Vallée de l'Huveaune. Jeunes, habitants et salariés : tout le monde peut s'y mettre.",
+    "actions": [
+      {
+        "numero": "01",
+        "titre": "Planter",
+        "texte": "Des espèces méditerranéennes résistantes à la sécheresse, pour un corridor écologique entre les Calanques et le Garlaban."
+      },
+      {
+        "numero": "02",
+        "titre": "Éduquer par l'action et l'art",
+        "texte": "Des programmes avec les jeunes du territoire de 12 à 16 ans."
+      },
+      {
+        "numero": "03",
+        "titre": "Parcours pédagogiques",
+        "texte": "Des sentiers qui montrent comment entreprises et infrastructures dépendent de la biodiversité : climat, paysages, eau."
+      },
+      {
+        "numero": "04",
+        "titre": "Études écologiques",
+        "texte": "Inventaires de biodiversité et Plans de paysage, avec associations et pouvoirs publics."
+      },
+      {
+        "numero": "05",
+        "titre": "Ateliers d'intelligence territoriale",
+        "texte": "Entreprises, associations et collectivités cherchent ensemble des solutions pour l'eau et le vivant."
+      },
+      {
+        "numero": "06",
+        "titre": "Nettoyer l'Huveaune",
+        "texte": "Opérations de nettoyage de la rivière avec les entreprises locales et l'EPAGE HUCA."
+      }
+    ],
+    "video_url": ""
+  },
+  "accompagnement": {
+    "surtitre": "03 · Accompagnement des territoires",
+    "titre": "On fait travailler le territoire ensemble.",
+    "projets": [
+      {
+        "periode": "2021–2023",
+        "titre": "Symbiose Vallée",
+        "texte": "Économie circulaire pour les entreprises, associations et collectivités de la Basse Vallée de l'Huveaune : moins d'eau, d'énergie et de déchets, plus de synergies, pour un territoire attractif et résilient."
+      },
+      {
+        "periode": "Depuis 2015",
+        "titre": "Territoires en'VIE",
+        "texte": "Expérimentation pilote d'écologie territoriale en Provence-Alpes-Côte d'Azur : 30 acteurs du tourisme sur deux territoires (hébergement, restauration, loisirs, transports, agriculture, artisanat)."
+      },
+      {
+        "periode": "2007–2014",
+        "titre": "Démarche EVEIL-Tourisme",
+        "texte": "Une démarche collective où les professionnels évaluent et améliorent chaque année leurs pratiques vers un tourisme responsable et solidaire."
+      },
+      {
+        "periode": "Depuis 2009",
+        "titre": "Recherche-intervention en management",
+        "texte": "Partenariat avec Corinne Van Der Yeught, maîtresse de conférences en sciences de gestion : colloques, articles et ouvrages collectifs."
+      },
+      {
+        "periode": "Depuis 2015",
+        "titre": "Fonds « Citoyens de la Terre »",
+        "texte": "Créé avec MSC (Maecenas Suum Cuique) pour financer des actions d'intérêt général en Provence et en Méditerranée."
+      }
+    ]
+  },
+  "mediterranee": {
+    "surtitre": "04 · Coopération méditerranéenne",
+    "titre": "D'une rive à l'autre.",
+    "cultivamed_surtitre": "Agriculture durable · France, Maroc, Tunisie, Égypte",
+    "cultivamed_titre": "Cultivamed",
+    "cultivamed_texte": "Adapter l'agriculture au changement climatique autour de la Méditerranée, par la formation-action sur le terrain.",
+    "aremdt_surtitre": "Tourisme responsable et solidaire · depuis 2007",
+    "aremdt_titre": "La démarche AREMDT",
+    "aremdt_texte": "Un réseau qu'on a cofondé et qu'on anime : associations de développement local, ONG de solidarité internationale, coopératives, experts et agences de voyage solidaires. Pour nous, le tourisme solidaire est un outil de développement local durable et de compréhension entre les peuples. Ses valeurs sont écrites dans la charte AREMDT.",
+    "aremdt_site_url": "",
+    "charte_pdf": "",
+    "taza_surtitre": "Éco-développement · Algérie · depuis 2014",
+    "taza_titre": "Parc National de Taza",
+    "taza_texte": "Au village de Chérea, entre forêts et mer, près de la première aire marine protégée d'Algérie soutenue par le WWF Méditerranée (projet SEA MED). On apporte appui technique et réflexion stratégique pour le développement des familles d'agriculteurs et de pêcheurs. Lors de la mission d'avril 2016 : un sentier écotouristique presque terminé, des femmes formées à l'hygiène et à l'étiquetage des produits du terroir, et une future maison du terroir à la place d'un ancien bâtiment militaire."
+  }
+}
+

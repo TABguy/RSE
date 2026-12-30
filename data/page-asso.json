@@ -1,0 +1,148 @@
+{
+  "intro": {
+    "surtitre": "L'association",
+    "titre": "Une seule Terre. Tout le monde en est citoyen.",
+    "texte": "Notre nom dit tout : on partage tous la même planète. Chacun a droit à ses ressources, et chacun a le devoir d'en prendre soin. Ça passe par la responsabilité individuelle et collective, le respect des diversités culturelles et la solidarité, ici comme ailleurs.",
+    "pastilles": [
+      "Association loi 1901",
+      "Agréée ESUS",
+      "Créée en 2000 à Marseille"
+    ]
+  },
+  "valeurs": {
+    "titre": "Ce qu'on défend",
+    "texte": "On protège le patrimoine naturel et culturel, et on fait grandir des économies responsables et solidaires dans les territoires. Avec qui ? Les citoyens, les entreprises, les associations et les collectivités.",
+    "cartes": [
+      {
+        "titre": "Altérité",
+        "texte": "La diversité des cultures et des parcours est une richesse."
+      },
+      {
+        "titre": "Intelligence territoriale et citoyenne",
+        "texte": "Notre intelligence collective est plus forte que la somme de nos intelligences individuelles."
+      },
+      {
+        "titre": "Tourisme responsable",
+        "texte": "Un levier de développement local, en équilibre avec les autres activités du territoire."
+      }
+    ]
+  },
+  "histoire": {
+    "surtitre": "Notre histoire",
+    "titre": "25 ans d'actions, en bref.",
+    "etapes": [
+      {
+        "periode": "2000",
+        "texte": "Axel Frick et Virginie Vaicbourdt créent l'association à Marseille."
+      },
+      {
+        "periode": "2000–2004",
+        "texte": "Ateliers de sensibilisation à l'environnement en Provence et projets de solidarité internationale au Costa Rica."
+      },
+      {
+        "periode": "Ensuite",
+        "texte": "En Provence avec Territoires en'VIE et la démarche EVEIL-Tourisme, autour de la Méditerranée avec l'AREMDT : RSE, éco-développement des territoires et tourisme responsable."
+      },
+      {
+        "periode": "Aujourd'hui",
+        "texte": "Formation-action, économie circulaire avec Symbiose Vallée, trame verte et bleue dans la vallée de l'Huveaune et coopération méditerranéenne."
+      }
+    ],
+    "video_titre": "Découvrir l'asso en vidéo",
+    "video_url": ""
+  },
+  "equipe": {
+    "surtitre": "Notre équipe",
+    "titre": "Les têtes derrière l'asso.",
+    "intro": "Entrepreneurs, citoyens, chercheurs et réseaux d'acteurs de l'économie circulaire et solidaire.",
+    "membres": [
+      {
+        "nom": "Axel Frick",
+        "initiales": "AF",
+        "role": "Directeur · fondateur",
+        "description": "Intelligence territoriale, ESS et économie circulaire",
+        "photo": ""
+      },
+      {
+        "nom": "Mahé Ametrano",
+        "initiales": "MA",
+        "role": "Présidente",
+        "description": "Experte RSE et économie circulaire",
+        "photo": ""
+      },
+      {
+        "nom": "Kenza Benhamida",
+        "initiales": "KB",
+        "role": "Présidente adjointe",
+        "description": "Management international, entrepreneure",
+        "photo": ""
+      },
+      {
+        "nom": "Virginie Vaicbourdt",
+        "initiales": "VV",
+        "role": "Fondatrice · trésorière adjointe",
+        "description": "Administration et finance, Gr Entreprises",
+        "photo": ""
+      },
+      {
+        "nom": "Florence Estienne",
+        "initiales": "FE",
+        "role": "Trésorière",
+        "description": "Ingénierie patrimoniale",
+        "photo": ""
+      },
+      {
+        "nom": "Thierry Pecqueux",
+        "initiales": "TP",
+        "role": "Secrétaire",
+        "description": "Management, environnement et qualité",
+        "photo": ""
+      },
+      {
+        "nom": "Claude Brand",
+        "initiales": "CB",
+        "role": "Administrateur",
+        "description": "Développement local, agriculture",
+        "photo": ""
+      },
+      {
+        "nom": "Christophe Grigri",
+        "initiales": "CG",
+        "role": "Administrateur · communication",
+        "description": "Communication",
+        "photo": ""
+      }
+    ]
+  },
+  "partenaires": {
+    "surtitre": "Nos partenaires",
+    "titre": "On n'avance jamais seuls.",
+    "groupes": [
+      {
+        "titre": "Sur nos missions",
+        "sous_titre": "21 partenaires",
+        "nombre_emplacements": 21,
+        "liste": []
+      },
+      {
+        "titre": "Éco-développement et coopération en Méditerranée",
+        "sous_titre": "6 partenaires",
+        "nombre_emplacements": 6,
+        "liste": []
+      },
+      {
+        "titre": "Recherche, formation et éducation à l'éco-développement",
+        "sous_titre": "5 partenaires",
+        "nombre_emplacements": 5,
+        "liste": []
+      }
+    ]
+  },
+  "procuration": {
+    "surtitre": "Assemblée générale",
+    "titre": "Procuration AG 2026",
+    "texte": "Tu ne peux pas venir le samedi 13 juin 2026 ? Donne procuration à un autre membre pour qu'il vote à ta place.",
+    "mention_rgpd": "Données conservées 3 ans, pour la gestion des contacts de l'association. Droit d'accès et de rectification auprès d'Axel Frick."
+  }
+}
+

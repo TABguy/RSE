@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "pastille": "Aix-Marseille Provence · Europe · Méditerranée",
+    "titre_ligne1": "On répare la planète.",
+    "titre_accent": "Depuis ton quartier.",
+    "intro": "Climat, biodiversité, inégalités : depuis près de 25 ans, on rassemble citoyens, entreprises et territoires pour passer à l'action, ensemble, là où on vit.",
+    "bouton_principal": "Rejoindre le mouvement",
+    "bouton_secondaire": "Voir nos actions"
+  },
+  "combats": [
+    {
+      "surtitre": "Combat n°1",
+      "titre": "Le climat\ndéraille"
+    },
+    {
+      "surtitre": "Combat n°2",
+      "titre": "La biodiversité\ns'effondre"
+    },
+    {
+      "surtitre": "Combat n°3",
+      "titre": "Les inégalités\nse creusent"
+    }
+  ],
+  "chiffres": [
+    {
+      "valeur": "~25 ans",
+      "legende": "d'actions sur le terrain"
+    },
+    {
+      "valeur": "ESUS",
+      "legende": "entreprise solidaire d'utilité sociale"
+    },
+    {
+      "valeur": "3 rives",
+      "legende": "Provence, Europe, Méditerranée"
+    },
+    {
+      "valeur": "Loi 1901",
+      "legende": "une asso, ouverte à toutes et tous"
+    }
+  ],
+  "methode": {
+    "surtitre": "Notre méthode",
+    "titre": "L'intelligence collective, appliquée à ton territoire.",
+    "intro": "On fait se rencontrer celles et ceux qui vivent, travaillent et décident au même endroit, pour qu'ils inventent ensemble la transition écologique, sociale et économique.",
+    "profils": [
+      {
+        "icone": "assets/icons/citoyen.svg",
+        "titre": "Tu es citoyen·ne",
+        "texte": "Ateliers, rencontres, carte collaborative : viens apprendre, proposer et agir près de chez toi."
+      },
+      {
+        "icone": "assets/icons/entreprise.svg",
+        "titre": "Tu es une entreprise",
+        "texte": "RSE, économie circulaire, formation : on t'aide à transformer ton activité avec ton écosystème."
+      },
+      {
+        "icone": "assets/icons/territoire.svg",
+        "titre": "Tu es un territoire",
+        "texte": "Éco-développement, tourisme durable, trame verte et bleue : on accompagne les collectivités pas à pas."
+      }
+    ]
+  },
+  "terrain": {
+    "surtitre": "Sur le terrain",
+    "titre": "Ce qu'on fait, concrètement.",
+    "photo": "assets/img/accueil-huveaune.webp",
+    "photo_alt": "Habitants, jeunes et salariés réunis après une opération collective de dépollution des berges de l'Huveaune à Marseille",
+    "photo_lieu": "Vallée de l'Huveaune · Marseille",
+    "photo_legende": "Citoyens, jeunes et entreprises réunis sur le terrain pour préserver le vivant.",
+    "volets": [
+      {
+        "badge": "Jeunesse · Formation",
+        "titre": "Formation-action",
+        "texte": "On forme les jeunes et les acteurs socio-économiques à la transition écologique et solidaire — en faisant, pas juste en écoutant.",
+        "lien": "actions.html#formation"
+      },
+      {
+        "badge": "Biodiversité",
+        "titre": "Trame verte & bleue",
+        "texte": "Écologie territoriale : reconnecter les espaces naturels, préserver l'eau et le vivant.",
+        "lien": "actions.html#trame"
+      },
+      {
+        "badge": "Territoires",
+        "titre": "Accompagner les territoires",
+        "texte": "Symbiose Vallée, Territoires en'VIE, recherche-intervention : économie circulaire et intelligence territoriale.",
+        "lien": "actions.html#accompagnement"
+      },
+      {
+        "badge": "Méditerranée",
+        "titre": "Coopérer d'une rive à l'autre",
+        "texte": "Cultivamed pour l'agriculture durable, l'AREMDT, le Parc National de Taza en Algérie : l'éco-développement sans frontières.",
+        "lien": "actions.html#mediterranee"
+      }
+    ]
+  },
+  "adhesion_cta": {
+    "titre": "Deviens citoyen·ne\nde la Terre.",
+    "texte": "Adhérer, c'est soutenir l'asso, voter à l'AG et prendre part aux projets. Simple, rapide, utile.",
+    "bouton": "J'adhère →"
+  }
+}

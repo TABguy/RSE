@@ -1,0 +1,25 @@
+{
+  "page_contact": {
+    "surtitre": "Contact",
+    "titre": "Écris-nous.",
+    "intro": "Une idée, un projet, une envie d'aider ? On répond."
+  },
+  "coordonnees": {
+    "telephone_affiche": "06 61 77 29 00",
+    "telephone_lien": "+33661772900",
+    "email": "contact@citoyensdelaterre.org",
+    "adresse_ligne1": "36 traverse des Fabres",
+    "adresse_ligne2": "13011 Marseille"
+  },
+  "reseaux_sociaux": {
+    "facebook": "",
+    "linkedin": "",
+    "instagram": ""
+  },
+  "formulaires": {
+    "endpoint_contact": "",
+    "endpoint_adhesion": "",
+    "endpoint_procuration": ""
+  }
+}
+
